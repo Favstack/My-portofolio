@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Madhu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #08070d;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #a0a0aa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 40px 8% 100px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: -100px;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.35) 0%, rgba(236, 72, 153, 0.2) 40%, rgba(8, 7, 13, 0) 70%);
+            filter: blur(50px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 550px;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .greeting span {
+            color: #00f2fe;
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role {
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: #8b8b99;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .hero-list li {
+            color: #a0a0aa;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-list li::before {
+            content: '✓';
+            color: #ff3366;
+            font-weight: bold;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff0055, #7a00ff);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 0, 85, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border: 1px solid #333344;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-image-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-img {
+            width: 420px;
+            height: auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.7));
+        }
+
+        .hello-badge {
+            position: absolute;
+            bottom: 40px;
+            left: -30px;
+            background: rgba(18, 17, 26, 0.8);
+            border: 1px solid #2a293a;
+            backdrop-filter: blur(10px);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Banner Ticker */
+        .ticker-banner {
+            background: linear-gradient(90deg, #6200ee, #b0003a, #ff0055);
+            transform: rotate(-2deg);
+            width: 106%;
+            margin-left: -3%;
+            padding: 18px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 40px;
+            margin-bottom: 80px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .ticker-content {
+            display: inline-block;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 2px;
+            word-spacing: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Social Bar */
+        .social-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 8% 80px 8%;
+            color: #666677;
+            font-size: 12px;
+            border-bottom: 1px solid #15141f;
+        }
+
+        /* Section Commons */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            color: #666677;
+            font-size: 13px;
+            max-width: 450px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Offerings Section */
+        .offerings {
+            padding: 80px 8%;
+        }
+
+        .offerings-header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .offerings-title {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .all-service-btn {
+            background: #6200ee;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #0d0c14;
+            border: 1px solid #1a1926;
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            border-color: #333248;
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 30px;
+            stroke: #a0a0aa;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-link {
+            color: #666677;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 80px 8%;
+        }
+
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .exp-item {
+            background: #0d0c14;
+            border: 1px solid #1a1926;
+            border-radius: 12px;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exp-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .exp-num {
+            background: #14131d;
+            border: 1px solid #222130;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #8b8b99;
+        }
+
+        .exp-role {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .exp-company {
+            font-size: 12px;
+            color: #666677;
+        }
+
+        .exp-date {
+            font-size: 11px;
+            color: #8b8b99;
+            letter-spacing: 1px;
+            font-weight: 600;
+            background: #14131d;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #1f1e2e;
+        }
+
+        /* Case Study Section */
+        .case-study {
+            padding: 100px 8%;
+        }
+
+        .cs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cs-item {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .cs-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .cs-image-box {
+            flex: 1;
+            background: #12111a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1f1e2e;
+        }
+
+        .cs-image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cs-content {
+            flex: 1;
+        }
+
+        .cs-tag {
+            display: inline-block;
+            background: #14131d;
+            border: 1px solid #222130;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8b8b99;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cs-title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .cs-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            padding: 100px 8%;
+            position: relative;
+        }
+
+        .testimonial-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 40px;
+            color: #333248;
+            margin-bottom: 20px;
+        }
+
+        .quote-text {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 40px;
+            color: #ffffff;
+        }
+
+        .testimonial-author {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: #666677;
+        }
+
+        .author-img-box {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .author-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            filter: grayscale(100%);
+        }
+
+        /* Footer Icons */
+        footer {
+            border-top: 1px solid #15141f;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .footer-icon {
+            color: #444355;
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">it's me</div>
+        <ul class="nav-links">
+            <li><a href="#services">MY SERVICES</a></li>
+            <li><a href="#work">ABOUT ME</a></li>
+            <li><a href="#contact">PORTFOLIO</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-content">
+            <h1 class="greeting">Hello! <span>I'm FAVOUR</span></h1>
+            <div class="role">Product Designer</div>
+            <p class="hero-description">
+                Hello I'm FAVOUR, a free 3D Content designer, product designer based in Hyderabad, India with overall 10+ years of working background.
+            </p>
+            <ul class="hero-list">
+                <li>Product Design & Aesthetics</li>
+                <li>Design system & UI design</li>
+                <li>User testing, Feedback, and Validation</li>
+            </ul>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">Let's Talk</a>
+                <a href="#" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download CV
+                </a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <img src="my image.png"alt="my image.png"class="hero-img">
+            <div class="hello-badge">Hello</div>
+        </div>
+    </section>
+
+    <!-- Ticker Banner -->
+    <div class="ticker-banner">
+        <div class="ticker-content">
+            ✦ WEB DESIGN ✦ APP DESIGN ✦ DEVELOPMENT ✦ WEB FLOW ✦ BRANDING ✦ WEB DESIGN
+        </div>
+    </div>
+
+    <!-- Social Bar -->
+    <div class="social-bar">
+        <span>FACEBOOK</span>
+        <span>INSTAGRAM</span>
+        <span>TWITTER</span>
+        <span>INFO@MADHUDESIGN.COM</span>
+    </div>
+
+    <!-- Offerings Section -->
+    <section class="offerings" id="services">
+        <div class="offerings-header-container">
+            <div>
+                <span style="font-size: 10px; color: #666677; letter-spacing: 2px;">MY SERVICES</span>
+                <h2 class="offerings-title">WHAT I'M<br>OFFERING</h2>
+            </div>
+            <button class="all-service">ALL SERVICE</button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <h3 class="card-title">UI/UX<br>CREATION<br>DESIGN</h3>
+                <a href="#" class="card-link">Read More ➔</a>
+            </div>
+
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <h3 class="card-title">VISUAL<br>GRAPHIC DESIGN</h3>
+                <a href="#" class="card-link">Read More ➔</a>
+            </div>
+
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                <h3 class="card-title">STRATEGY &<br>DIGITAL<br>MARKETING</h3>
+                <a href="#" class="card-link">Read More ➔</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience">
+        <div class="section-header">
+            <h2 class="section-title">EXPERIENCE</h2>
+            <p class="section-subtitle">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form.</p>
+        </div>
+
+        <div class="exp-list">
+            <div class="exp-item">
+                <div class="exp-left">
+                    <div class="exp-num">1</div>
+                    <div>
+                        <div class="exp-role">Micro-interactions Animation Team</div>
+                        <div class="exp-company">Frame - hub Agency - Senior Designer</div>
+                    </div>
+                </div>
+                <div class="exp-date">2022 MAY ON - PRESENT</div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <div class="exp-num">2</div>
+                    <div>
+                        <div class="exp-role">Senior UI Designer</div>
+                        <div class="exp-company">UiHut Hub - UI/UX Lead</div>
+                    </div>
+                </div>
+                <div class="exp-date">2021 MAY ON - 2022 MAY</div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <div class="exp-num">3</div>
+                    <div>
+                        <div class="exp-role">Product Design</div>
+                        <div class="exp-company">Zitron Digital Agency - India</div>
+                    </div>
+                </div>
+                <div class="exp-date">2020 MAY ON - 2021 MAY</div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-left">
+                    <div class="exp-num">4</div>
+                    <div>
+                        <div class="exp-role">Webflow Team Manager</div>
+                        <div class="exp-company">Google Team - USA</div>
+                    </div>
+                </div>
+                <div class="exp-date">2018 MAY ON - 2020 MAY</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study" id="work">
+        <div class="section-header">
+            <h2 class="section-title">CASE STUDY</h2>
+            <p class="section-subtitle">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form.</p>
+        </div>
+
+        <div class="cs-grid">
+            <div class="cs-item">
+                <div class="cs-image-box">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?fit=crop&w=800&q=80" alt="Fintech Project">
+                </div>
+                <div class="cs-content">
+                    <span class="cs-tag">WEB DESIGN</span>
+                    <h3 class="cs-title">Web Design for fintech payment solutions.</h3>
+                    <a href="#" class="cs-link">View Details ↗</a>
+                </div>
+            </div>
+
+            <div class="cs-item">
+                <div class="cs-image-box">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?fit=crop&w=800&q=80" alt="Agency Website">
+                </div>
+                <div class="cs-content">
+                    <span class="cs-tag">WEB DESIGN</span>
+                    <h3 class="cs-title">Minimal Agency website for startups business.</h3>
+                    <a href="#" class="cs-link">View Details ↗</a>
+                </div>
+            </div>
+
+            <div class="cs-item">
+                <div class="cs-image-box">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?fit=crop&w=800&q=80" alt="SaaS Project">
+                </div>
+                <div class="cs-content">
+                    <span class="cs-tag">WEB DESIGN</span>
+                    <h3 class="cs-title">SaaS web and app design project.</h3>
+                    <a href="#" class="cs-link">View Details ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial">
+        <div class="testimonial-container">
+            <div style="font-size: 10px; color: #666677; letter-spacing: 2px; margin-bottom: 20px;">CLIENT FEEDBACK</div>
+            <div class="quote-icon">“</div>
+            <h2 class="quote-text">
+                I just wanted to share a quick note and let you know that you guys do a really good job.
+            </h2>
+            <div class="testimonial-author">
+                <div class="author-info">
+                    <h4>Favour Oputa</h4>
+                    <p>Project Manager, UiHut Team Inc.</p>
+                </div>
+                <div class="author-img-box">
+                    <img src="my image.png"alt="my image.png"class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    </footer>
+
+</body>
+</html>
